@@ -18,7 +18,7 @@ from .notify import PostgresNotification
 from fastapi.middleware.cors import CORSMiddleware
 import os
 from google import genai
-from .routers import app_agent
+
 
 cred = credentials.Certificate(settings.firebase_credentials_path)
 firebase_admin.initialize_app(cred)
@@ -100,7 +100,7 @@ app.on_event """
 
 @app.get("/")
 def root():
-    return {"message": "Welcome to Shellz Android Application", "firebase_path": settings.firebase_credentials_path}
+    return {"message": "Welcome to Shellz Android Application"}
 
 @app.websocket("/ws")
 async def websocket_endpoint(websocket: WebSocket):
