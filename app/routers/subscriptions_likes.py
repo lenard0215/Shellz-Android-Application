@@ -13,8 +13,7 @@ def get_likes( db:Session = Depends(get_db)):
     
     like = db.query(models.Subscriptions_Likes.like_video_id, func.count(models.Subscriptions_Likes.like_video_id).label('total_likes'), 
                         func.json_agg(func.json_build_object('user_id', models.User.id, 'user_name', models.User.user_name,'created_at', models.Subscriptions_Likes.created_at)).label('users_list')).join(models.User, 
-                models.User.id==models.Subscriptions_Likes.user_id, isouter=False).group_by(models.Subscriptions_Likes.like_video_id).order_by(
-                models.Subscriptions_Likes.like_video_id).all()
+                models.User.id==models.Subscriptions_Likes.user_id, isouter=False).group_by(models.Subscriptions_Likes.like_video_id).all()
     return like
 
 @router.post("/", status_code=status.HTTP_201_CREATED, response_model=schemas.CreateApiMessage)
@@ -22,11 +21,6 @@ def create_like(like:schemas.CreateLikesRequest, db:Session = Depends(get_db), c
     
     user = db.query(models.User).filter(models.User.id==current_user.id).first()
     
-   # content_query = db.query(models.Subscriptions).filter(models.Subscriptions.subscriptions_id==like.like_video_id).first()
-    
-   # if content_query == None:
-    #    raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"No content {like.like_video_id} available. ")
-
     like_query = db.query(models.Subscriptions_Likes).filter(models.Subscriptions_Likes.like_video_id==like.like_video_id, 
                                                        models.Subscriptions_Likes.user_id==current_user.id)
     found_like = like_query.first()

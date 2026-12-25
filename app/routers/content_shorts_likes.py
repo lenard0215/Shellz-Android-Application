@@ -16,7 +16,8 @@ def get_likes( db:Session = Depends(get_db)):
     like = db.query(models.Content_Shorts_Likes.content_id,models.Content_Shorts_Likes.grid_index,models.Content_Shorts_Likes.video_index, func.count(models.Content_Shorts_Likes.video_index).label('total_likes'), 
                     func.json_agg(func.json_build_object('user_id', models.User.id, 'user_name', models.User.user_name,'created_at', 
                     models.Content_Shorts_Likes.created_at)).label('users_list')).join(models.User, 
-                    models.User.id==models.Content_Shorts_Likes.user_id, isouter=False).group_by(models.Content_Shorts_Likes.video_index, models.Content_Shorts_Likes.content_id, models.Content_Shorts_Likes.grid_index).all()
+                    models.User.id==models.Content_Shorts_Likes.user_id, isouter=False).group_by(
+                        models.Content_Shorts_Likes.video_index, models.Content_Shorts_Likes.content_id, models.Content_Shorts_Likes.grid_index).all()
     return like
 
 @router.post("/", status_code=status.HTTP_201_CREATED, response_model= schemas.CreateApiMessage)
