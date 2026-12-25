@@ -71,8 +71,7 @@ if __name__ == '__main__':
     uvicorn.run('app.main:app', 
                 host= "0.0.0.0",
                 port = 8080,
-                log_level = "debug",
-                reload = True)
+                log_level = "debug" )
 
 origins = ["*"]
 
@@ -101,7 +100,7 @@ app.on_event """
 
 @app.get("/")
 def root():
-    return {"message": "Welcome to Shellz Application", "firebase_path": settings.firebase_credentials_path}
+    return {"message": "Welcome to Shellz Android Application", "firebase_path": settings.firebase_credentials_path}
 
 @app.websocket("/ws")
 async def websocket_endpoint(websocket: WebSocket):
