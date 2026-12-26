@@ -1,3 +1,5 @@
+
+import base64
 import uvicorn, asyncio, asyncpg, json
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from . import models
@@ -19,8 +21,9 @@ from fastapi.middleware.cors import CORSMiddleware
 import os
 from google import genai
 
-
-cred = credentials.Certificate(settings.firebase_credentials_path)
+decode_bytes = base64.b64decode(settings.firebase_credentials)
+credentials_dict = json.loads(decode_bytes.decode('utf-8'))
+cred = credentials.Certificate(credentials_dict)
 firebase_admin.initialize_app(cred)
 
 #app_agent.execute_llmCall()

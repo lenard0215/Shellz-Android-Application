@@ -27,7 +27,7 @@ class Settings(BaseSettings):
     secret_key: str
     algorithm: str
     access_token_expire_minutes: int
-    firebase_credentials_path : str
+    firebase_credentials : str
 
     model_config = SettingsConfigDict(env_file= ".env", extra="ignore")
 
