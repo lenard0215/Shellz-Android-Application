@@ -52,7 +52,7 @@ async def lifespan(app: FastAPI):
     global notifier
 
     pwd_context = CryptContext(schemes=["bcrypt"], deprecated = "auto")
-    models.Base.metadata.create_all(bind=engine)
+  #  models.Base.metadata.create_all(bind=engine)
     logger.info("Database tables created")
 
     notifier = PostgresNotification(ASYNC_DATABASE_URL.replace("+asyncpg",""))

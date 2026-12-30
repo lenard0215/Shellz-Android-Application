@@ -21,8 +21,7 @@ def get_views( db:Session = Depends(get_db)):
 @router.post("/", status_code=status.HTTP_201_CREATED, response_model=schemas.Create_Views_Response)
 def create_views(views:schemas.Views_Request, db:Session = Depends(get_db), current_user: int = Depends(oauth_user.get_current_user)):    
     
-    content_query = db.query(models.AppContents).join(models.Content_Views, models.AppContents.appcontent_id==views.view_video_id, 
-            isouter=False).join(models.User, models.User.id==current_user.id, isouter=False).filter(models.AppContents.appcontent_id==views.view_video_id, 
+    content_query = db.query(models.AppContents).join(models.User, models.User.id==current_user.id, isouter=False).filter(models.AppContents.appcontent_id==views.view_video_id, 
                         models.User.id==current_user.id).first()
         
     if not content_query:
