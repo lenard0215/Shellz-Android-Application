@@ -31,7 +31,9 @@ def upgrade() -> None:
                         sa.Column('contentGridImages', sa.ARRAY(sa.JSON), nullable=False),
                         sa.Column('contentRowVideos', sa.ARRAY(sa.JSON), nullable=False),
                         sa.Column('contentGridVideos', sa.ARRAY(sa.JSON), nullable=False),
-                        sa.Column('created_at', sa.Integer, nullable=False))
+                        sa.Column('created_at', sa.Integer, nullable=False)
+                        if_not_exists=True
+                        )
     pass
 
 

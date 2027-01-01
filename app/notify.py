@@ -19,8 +19,10 @@ class PostgresNotification:
 
     async def connect(self):
         """Connect to PostgreSQL"""
+        ssl_mode = "require"  if "amazonaws.com" in self.database_url else None
+        
         try:
-            self.connection = await asyncpg.connect(self.database_url)
+            self.connection = await asyncpg.connect(self.database_url, ssl = ssl_mode)
             logger.info("Connected to PostgreSQL for notifications")
         except Exception as e:
             logger.error(f"Failed to connect to PostgreSQL: {e}")

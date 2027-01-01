@@ -4,7 +4,7 @@ import uvicorn, asyncio, asyncpg, json
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from . import models
 from passlib.context import CryptContext
-from .database import engine, ASYNC_DATABASE_URL
+from .database import ASYNC_DATABASE_URL
 from .config import settings
 from .routers import (content_comments, content_dislikes, content_likes, content, content_views, post, auth, shorts, subscriptions,  
                       login, users,shorts_dislike, shorts_comments, shorts_likes, subscriptions_dislikes, subscriptions_comments, 
@@ -26,8 +26,6 @@ credentials_dict = json.loads(decode_bytes.decode('utf-8'))
 cred = credentials.Certificate(credentials_dict)
 firebase_admin.initialize_app(cred)
 
-#app_agent.execute_llmCall()
-
 # Configure logging
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -42,7 +40,7 @@ async def handle_postgres_notification(data: str):
 async def start_postgres_listener():
     """Start the PostgreSQL listener"""
     try:
-        await notifier.listen_to_channel('notifications_channel')
+        await notifier.listen_to_channel('notification_events')
         await notifier.start_listening()
     except Exception as e:
         logger.error(f"Error in PostgreSQL listener: {e}")
@@ -53,9 +51,14 @@ async def lifespan(app: FastAPI):
 
     pwd_context = CryptContext(schemes=["bcrypt"], deprecated = "auto")
   #  models.Base.metadata.create_all(bind=engine)
-    logger.info("Database tables created")
+   # logger.info("Database tables created")
 
-    notifier = PostgresNotification(ASYNC_DATABASE_URL.replace("+asyncpg",""))
+    url = ASYNC_DATABASE_URL
+    if url.startswith("postgresql+asyncpg://"):
+        url = url.replace("postgresql+asyncpg://", "postgresql://")
+
+
+    notifier = PostgresNotification(database_url=url)
     notifier.add_listener(handle_postgres_notification)
 
     # Start listening in background
